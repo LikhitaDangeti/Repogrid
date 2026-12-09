@@ -41,19 +41,24 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             },
           }}
         >
-          <header className="flex min-h-11 flex-wrap items-center justify-between gap-3 border-b border-line px-4 text-sm">
-            <Link className="font-semibold" href="/workspace">Repogrid</Link>
-            <div className="flex items-center gap-4">
-              <ThemeControl />
-              <Suspense>
-                <Show when="signed-out">
-                  <SignInButton forceRedirectUrl="/workspace" />
-                  <SignUpButton forceRedirectUrl="/workspace" />
-                </Show>
-                <Show when="signed-in">
-                  <UserButton />
-                </Show>
-              </Suspense>
+          <header className="app-header">
+            <div className="app-header-inner">
+              <Link className="brand" href="/workspace">
+                <span className="brand-mark" aria-hidden="true"><i /><i /><i /></span>
+                Repogrid
+              </Link>
+              <div className="flex items-center gap-4">
+                <ThemeControl />
+                <Suspense>
+                  <Show when="signed-out">
+                    <SignInButton forceRedirectUrl="/workspace" />
+                    <SignUpButton forceRedirectUrl="/workspace" />
+                  </Show>
+                  <Show when="signed-in">
+                    <UserButton />
+                  </Show>
+                </Suspense>
+              </div>
             </div>
           </header>
           {children}

@@ -6,6 +6,9 @@
   --foreground: light-dark(#18181b, #ededee);
   --line: light-dark(#d4d4d8, #3f3f46);
   --accent: light-dark(#1d4ed8, #93b4ff);
+  --surface: light-dark(#ffffff, #19191b);
+  --inset: light-dark(#f3f3f4, #222225);
+  --muted: light-dark(#56565e, #b1b1ba);
 }
 
 @theme inline {
@@ -31,4 +34,46 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
+}
+
+.app-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+
+.app-header-inner {
+  width: min(100% - 2rem, 78rem);
+  min-height: 3.25rem;
+  margin-inline: auto;
+  padding-block: .5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  font-size: .8125rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  font-weight: 650;
+  letter-spacing: -.035em;
+  font-size: 1rem;
+}
+
+.brand-mark {
+  display: grid;
+  grid-template-columns: repeat(2, 7px);
+  grid-template-rows: repeat(2, 7px);
+  gap: 2px;
+}
+
+.brand-mark i { background: currentColor; }
+.brand-mark i:last-child { grid-column: 2; }
+
+:where(a, button, input, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
